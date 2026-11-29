@@ -46,7 +46,7 @@ SUPABASE_ANON_KEY=your_supabase_anon_key
 | `SUPABASE_ANON_KEY` | 無 | Supabase anon 金鑰（唯讀搜尋） | 已設 |
 | `CHANNEL_B_SYNC_KEY` | 無（未設即同步端點回 503） | `/api/channel-b/manifest` 與 `/api/channel-b/chunks` 的讀取金鑰；可用逗號分隔多個以便輪換 | 已設 |
 | `RENDER_GIT_COMMIT` | 無（Render 自動注入，不用人手設） | `/health` 報的 `commit`；沒有這個變數（即本機）時另外允許 `http://localhost`／`127.0.0.1` 來源 | 由 Render 注入 |
-| `OVERLAY_CACHE_TTL_MINUTES` | `30` | 註腳、spotlight、通函索引三個快取隔多少分鐘在背景重讀；`0` 即永不重讀 | 未設（30 分鐘） |
+| `OVERLAY_CACHE_TTL_MINUTES` | `30` | 註腳、spotlight、通函索引三個快取隔多少分鐘在背景重讀；`0` 即永不重讀。S258 起註腳與 spotlight 到期時先讀不含 `text`／`embedding` 的指紋，內容沒有變就沿用，至少每 6 小時仍整批重讀一次 | 未設（30 分鐘） |
 
 **功能旗標**（判斷式一律是 `process.env.X === "1"`：值必須剛好是字串 `1`，`true`／`yes`／`0` 或未設定一律當關閉；互相獨立）
 

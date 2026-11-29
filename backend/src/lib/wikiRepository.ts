@@ -507,6 +507,38 @@ const OVERLAY_TTL_MS = (() => {
 })();
 const OVERLAY_RETRY_MS = Math.min(5 * 60_000, OVERLAY_TTL_MS);
 
+// S258 — a stale overlay no longer re-reads its embeddings unconditionally. Measured
+// 2026-11-29: the two overlays (175 footnotes + 360 spotlight chunks, ~10.8 MB with
+// embeddings as JSON text) were re-read about 9 times a day, ~97 MB/day and the largest
+// remaining share of the Supabase free-tier egress. The refresh now first reads a
+// FINGERPRINT — every column the overlay serves except `text` and `embedding` (~100 KB for
+// both) — and keeps the held copy when it is unchanged. `hash` stands in for `text`: it is
+// the text hash and both write paths update it with the text (apply_footnote_corrections.py,
+// ingest). `url` is in the fingerprint because apply_url_overrides.py changes `url` alone.
+// A full read still happens at least every OVERLAY_FULL_REFRESH_MS, so an edit that slipped
+// past the fingerprint (text changed by hand without its hash) is picked up within hours.
+const OVERLAY_FINGERPRINT_SELECT =
+  "id,hash,url,title,source_id,topic,content_type,fact_type,role,school_level,reference_year";
+const OVERLAY_FULL_REFRESH_MS = 6 * 60 * 60_000;
+
+function overlayFingerprint(rows: ReadonlyArray<Record<string, unknown>>): string {
+  const cols = OVERLAY_FINGERPRINT_SELECT.split(",");
+  return JSON.stringify(
+    rows
+      .map((r) => cols.map((c) => r[c] ?? null))
+      .sort((a, b) => String(a[0]).localeCompare(String(b[0])))
+  );
+}
+
+/** `filter` is the overlay's own query string without `select=`. */
+async function fetchOverlayFingerprint(filter: string): Promise<string> {
+  const url = `${getSupabaseUrl()}/rest/v1/wiki_chunks?${filter}&select=${OVERLAY_FINGERPRINT_SELECT}`;
+  const key = getSupabaseAnonKey();
+  const resp = await fetch(url, { headers: { apikey: key, Authorization: `Bearer ${key}` } });
+  if (!resp.ok) throw new Error(`overlay fingerprint ${resp.status}`);
+  return overlayFingerprint((await resp.json()) as Array<Record<string, unknown>>);
+}
+
 function overlayStale(loadedAt: number): boolean {
   return OVERLAY_TTL_MS > 0 && Date.now() - loadedAt > OVERLAY_TTL_MS;
 }
@@ -532,7 +564,7 @@ async function loadFootnoteChunks(): Promise<Array<{ chunk: WikiChunk; embedding
   if (_footnoteCache) {
     if (overlayStale(_footnoteStaleFrom) && !_footnoteInFlight) {
       const held = _footnoteCache;
-      _footnoteInFlight = fetchFootnoteChunks()
+      _footnoteInFlight = refreshFootnoteChunks(held)
         .catch((err) => {
           _footnoteStaleFrom = retryStamp();
           _footnoteRefreshFailedAt = Date.now();
@@ -552,9 +584,30 @@ async function loadFootnoteChunks(): Promise<Array<{ chunk: WikiChunk; embedding
   return _footnoteInFlight;
 }
 
+const FOOTNOTE_FILTER = "content_type=eq.footnote_curated";
+let _footnoteFingerprint: string | null = null;
+let _footnoteFullReadAt = 0;
+
+/** S258 — the background refresh: fingerprint first, full read only when it changed. */
+async function refreshFootnoteChunks(
+  held: Array<{ chunk: WikiChunk; embedding: number[] }>
+): Promise<Array<{ chunk: WikiChunk; embedding: number[] }>> {
+  if (_footnoteFingerprint !== null && Date.now() - _footnoteFullReadAt < OVERLAY_FULL_REFRESH_MS) {
+    if ((await fetchOverlayFingerprint(FOOTNOTE_FILTER)) === _footnoteFingerprint) {
+      // Unchanged in the store, so the held copy is confirmed current as of now:
+      // /health's footnote_loaded_at means "last confirmed against Supabase".
+      _footnoteLoadedAt = Date.now();
+      _footnoteStaleFrom = _footnoteLoadedAt;
+      _footnoteRefreshFailedAt = 0;
+      return held;
+    }
+  }
+  return fetchFootnoteChunks();
+}
+
 async function fetchFootnoteChunks(): Promise<Array<{ chunk: WikiChunk; embedding: number[] }>> {
   const url =
-    `${getSupabaseUrl()}/rest/v1/wiki_chunks?content_type=eq.footnote_curated` +
+    `${getSupabaseUrl()}/rest/v1/wiki_chunks?${FOOTNOTE_FILTER}` +
     `&select=id,hash,text,source_id,title,url,topic,content_type,fact_type,role,school_level,reference_year,embedding`;
   const key = getSupabaseAnonKey();
   const resp = await fetch(url, { headers: { apikey: key, Authorization: `Bearer ${key}` } });
@@ -564,6 +617,8 @@ async function fetchFootnoteChunks(): Promise<Array<{ chunk: WikiChunk; embeddin
     chunk: chunk as WikiChunk,
     embedding: parseVec(embedding),
   }));
+  _footnoteFingerprint = overlayFingerprint(rows as unknown as Array<Record<string, unknown>>);
+  _footnoteFullReadAt = Date.now();
   _footnoteLoadedAt = Date.now();
   _footnoteStaleFrom = _footnoteLoadedAt;
   _footnoteRefreshFailedAt = 0;
@@ -639,6 +694,8 @@ let _spotlightCache: {
   key: string;
   rows: Array<{ chunk: WikiChunk; embedding: number[] }>;
   loadedAt: number;
+  fingerprint: string;
+  fullReadAt: number;
 } | null = null;
 
 /** Hard ceiling on spotlight chunks pulled into memory — bounds the per-query exact-cosine
@@ -657,7 +714,7 @@ async function loadSpotlightChunks(
   if (_spotlightCache && _spotlightCache.key === key) {
     if (overlayStale(_spotlightCache.loadedAt) && !_spotlightInFlight) {
       const held = _spotlightCache;
-      const refresh = fetchSpotlightChunks(sourceIds, key)
+      const refresh = refreshSpotlightChunks(sourceIds, key, held)
         .catch((err) => {
           held.loadedAt = retryStamp();
           console.warn(`[overlay] spotlight refresh failed, keeping ${held.rows.length} cached: ${String(err).slice(0, 120)}`);
@@ -678,14 +735,33 @@ async function loadSpotlightChunks(
   return p;
 }
 
+/** `order=id.asc` keeps the capped set stable between the fingerprint and the full read. */
+function spotlightFilter(sourceIds: string[]): string {
+  return `source_id=in.(${encodeURIComponent(sourceIds.join(","))})&order=id.asc&limit=${SPOTLIGHT_CHUNK_CAP}`;
+}
+
+/** S258 — same fingerprint-first refresh as the footnote overlay. */
+async function refreshSpotlightChunks(
+  sourceIds: string[],
+  key: string,
+  held: NonNullable<typeof _spotlightCache>
+): Promise<Array<{ chunk: WikiChunk; embedding: number[] }>> {
+  if (Date.now() - held.fullReadAt < OVERLAY_FULL_REFRESH_MS) {
+    if ((await fetchOverlayFingerprint(spotlightFilter(sourceIds))) === held.fingerprint) {
+      held.loadedAt = Date.now();
+      return held.rows;
+    }
+  }
+  return fetchSpotlightChunks(sourceIds, key);
+}
+
 async function fetchSpotlightChunks(
   sourceIds: string[],
   key: string
 ): Promise<Array<{ chunk: WikiChunk; embedding: number[] }>> {
   const url =
-    `${getSupabaseUrl()}/rest/v1/wiki_chunks?source_id=in.(${encodeURIComponent(sourceIds.join(","))})` +
-    `&select=id,hash,text,source_id,title,url,topic,content_type,fact_type,role,school_level,reference_year,embedding` +
-    `&limit=${SPOTLIGHT_CHUNK_CAP}`;
+    `${getSupabaseUrl()}/rest/v1/wiki_chunks?${spotlightFilter(sourceIds)}` +
+    `&select=id,hash,text,source_id,title,url,topic,content_type,fact_type,role,school_level,reference_year,embedding`;
   const anonKey = getSupabaseAnonKey();
   const resp = await fetch(url, { headers: { apikey: anonKey, Authorization: `Bearer ${anonKey}` } });
   if (!resp.ok) throw new Error(`spotlight overlay load ${resp.status}`);
@@ -694,9 +770,19 @@ async function fetchSpotlightChunks(
     chunk: chunk as WikiChunk,
     embedding: parseVec(embedding),
   }));
-  _spotlightCache = { key, rows: parsed, loadedAt: Date.now() };
+  const now = Date.now();
+  _spotlightCache = {
+    key,
+    rows: parsed,
+    loadedAt: now,
+    fingerprint: overlayFingerprint(rows as unknown as Array<Record<string, unknown>>),
+    fullReadAt: now,
+  };
   return parsed;
 }
+
+/** Test hook (scripts/overlayCacheRegression.ts). Not for production callers. */
+export const _loadSpotlightChunksForTest = loadSpotlightChunks;
 
 /**
  * S193 — Exact-cosine search restricted to a named set of source_ids.
