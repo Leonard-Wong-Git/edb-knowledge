@@ -29,6 +29,18 @@ If a change has no matching row, add a row before closeout or record why no dura
 
 Recorded at closeout per the Registry Rule above. Newest first.
 
+### 2026-11-30 — S258（overlay 指紋式重讀 ＋ 通告系統連結 ＋ minny.app 作品上架）
+
+| Row | 狀態 | 備註 |
+|---|---|---|
+| 後端程式改動 | `confirmed` | #155：`backend/README.md` 的 `OVERLAY_CACHE_TTL_MINUTES` 說明、`CODEBASE_CONTEXT.md` 維護紀錄；`regression:overlay` 已在 build-gate；部署後 `/health` `87f7b54` 讀回；指紋讀取未在線上見證 |
+| Public behavior change | `not_applicable` | 本 repo 前端零改動 |
+| 網址改動（下游） | `confirmed` | 通告系統 `edb-dashboard.html` 按鈕、README 改 `policychecker.minny.app`（該項目 v3.1.5，線上讀回）；本 repo 已再無指向通告系統的舊連結待改 |
+| 品牌 | `confirmed` | 品牌 repo `works.json`、CHANGELOG `2026-11-29.1`、《品牌資料卡》（已 push）；分享頁線上逐欄核實。本 repo `brand/BRAND.md` 已知品牌版本未改（待 Leonard 下節標為已閱） |
+| Workspace identity change | `confirmed` | Branch / commit 已更新 |
+| Supabase／旗標／DDL | `not_applicable` | 零寫入；只做 `edge_logs` 與 `execute_sql` 唯讀量度 |
+| `dev/SESSION_LOG.md` 歸檔 | `confirmed` | §4a `--apply`：12 條移入 `dev/archive/SESSION_LOG_2026_Q4.md`，總數 264 守恆 |
+
 ### 2026-11-24 — S257（介面修正 ＋ 發佈時預先編譯 ＋ Supabase 流量減量）
 
 | Row | 狀態 | 備註 |
