@@ -29,6 +29,18 @@ If a change has no matching row, add a row before closeout or record why no dura
 
 Recorded at closeout per the Registry Rule above. Newest first.
 
+### 2026-12-01 — S259（數學課程文件 2026 年 11 月版 ＋ 科學證書清單 重新入庫）
+
+| Row | 狀態 | 備註 |
+|---|---|---|
+| 來源換版／重新入庫（下游） | `confirmed` | 11 個來源：registry `url_primary`、vault 檔頭、`app.html` 指引文件庫連結與標題、`guidelines.json` 5 項（`_meta` 不動）、`update_log.json`；`check_downstream_sync` MUST_UPDATE 0 |
+| 公開片段數 | `confirmed` | `live_display_sync` 15,224 → 15,290（`stats.json`、`app.html`、`index.html`、README） |
+| Supabase 寫入 | `confirmed` | 刪 702 寫 768、750 列 `title`；寫前備份（本機 `dev/init_backup/`）；讀回相符 |
+| Freshness 基線 | `confirmed` | 13 個來源 `--ack` |
+| 工具改動 | `confirmed` | `check_downstream_sync.py` 缺 `checklists_bundle.json` 時當空 |
+| Public behavior change | `not_applicable` | 無功能或版本改動，只有資料與標題 |
+| Workspace identity change | `confirmed` | Branch / commit 已更新 |
+
 ### 2026-11-30 — S258（overlay 指紋式重讀 ＋ 通告系統連結 ＋ minny.app 作品上架）
 
 | Row | 狀態 | 備註 |

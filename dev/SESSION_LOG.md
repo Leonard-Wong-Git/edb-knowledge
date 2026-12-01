@@ -39,6 +39,27 @@ When current work requires a log entry, record whether relevant older detail was
 
 <!-- ack:log-entry:start -->
 
+## 2026-12-01 Session 259 — 數學課程文件 10 份換 2026 年 11 月版、科學證書清單重新入庫、下游檢查工具修正
+
+- **ID:** S259（Opus 5.5）
+- **Summary:** 處理監察 Issue #157／#158：教育局 2026 年 11 月修訂 10 份數學課程文件（數學建模），全部重新入庫並把標題加上更新年份；科學證書指定課程清單重新入庫；電腦科只確認基線。
+- **Changed:** `dev/source/source_registry.json`、`dev/vault/repage_pdfs.py`（`REFRESH_S259`）、11 個 vault 抽取、`app.html`、`guidelines.json`、`index.html`、`README.md`、`stats.json`、`update_log.json`、`dev/source/check_downstream_sync.py`（PR #159、#161、#162）；收工文件。
+- **Done:**
+  - 數學：逐頁比對 10 份皆有實質改動；備份 685 列 → 刪 685 寫 750（10 份 `OK`）；registry 與 vault 檔頭 `# url:` 改新網址；標題加「（2026年11月更新）」，Supabase 750 列 `title` PATCH 並讀回。
+  - 科學證書清單：備份 17 列 → 刪 17 寫 18；`cs_curr` 0 片段只 `--ack`。
+  - `check_downstream_sync.py`：缺 `checklists_bundle.json` 不再中止。
+  - 更新日誌兩條改精簡寫法（Leonard 要求）。
+- **QC:** `check_downstream_sync` MUST_UPDATE 0；漂移 ERROR 類 0；`--ack` 13 個來源；CI `build`／`build-gate` 三個 PR 皆通過；線上 `x-probe` 實查取回新版片段、新連結與新標題；Leonard 確認網站正常。
+- **Evidence disposition:** absorbed into handoff（`## Validation / QC` S259、`## Open Priorities` 2、5、Push 邊界一句）；備份在本機 `dev/init_backup/20261201_163941_UTC/`、`20261201_165534_UTC/`。
+- **Sync:** Project index confirmed（Branch / commit）；Doc sync registry confirmed（S259 區塊）；CHANGELOG／版本 not_applicable（無前端版本改動）。
+- **Pending:** 流量核實（S259 未做）；科學證書清單搜不到（路由）；Search Console；一月重建向量索引與停用舊網址。
+- **Risks:** #162 以 `gh pr merge --auto` 合併時 `build` 仍在跑（事後通過）；Supabase egress 寬限至 2026-12-24 不變。
+- **Log maintenance:** `session_log_maintenance.py --check` trigger=False（205 行、8 條），無需歸檔。
+- **Opening-message mirror:** 由唯一開場區塊重生並核對；全文按規定不在本檔。
+<!-- ack:log-entry:end -->
+
+<!-- ack:log-entry:start -->
+
 ## 2026-11-30 Session 258 — 通告系統連結改新網址、minny.app 作品上架、Supabase 流量核實、overlay 指紋式重讀
 
 - **ID:** S258（Opus 5.5；工作 2026-11-29，收工 2026-11-30 UTC）
