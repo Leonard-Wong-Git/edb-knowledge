@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-01T16:54:50Z",
+  "generatedAt": "2026-12-01T16:59:10Z",
   "overallStatus": "ERROR",
   "counts": {
-    "chunks": 15289,
+    "chunks": 15290,
     "PASS": 19,
     "BLOCKER": 0,
     "ERROR": 3,
@@ -12,7 +12,7 @@
   },
   "version": "v3.4.3",
   "corpus": {
-    "chunks": 15289,
+    "chunks": 15290,
     "sources_serving": 299,
     "sources_registered": 317,
     "guidelines_listed": 246,
@@ -60,7 +60,7 @@
     "measurable": "質素是否可量度"
   },
   "attention": {
-    "collectedAt": "2026-12-01T16:54:50Z",
+    "collectedAt": "2026-12-01T16:59:10Z",
     "items": [
       {
         "kind": "freshness-change",
@@ -79,6 +79,15 @@
         "since": "2026-11-30T23:00:11Z",
         "url": "https://github.com/Leonard-Wong-Git/edb-knowledge/issues/158",
         "number": 158
+      },
+      {
+        "kind": "qc-regression",
+        "level": "decision",
+        "headline": "知識庫質素有項目變差",
+        "hint": "有質素檢查的數字高於基準，待你決定修正還是接受。",
+        "since": "2026-12-01T16:55:09Z",
+        "url": "https://github.com/Leonard-Wong-Git/edb-knowledge/issues/160",
+        "number": 160
       }
     ],
     "ignored_outside": 0
@@ -243,7 +252,7 @@
       "severity": "ERROR",
       "status": "PASS",
       "group": "infra",
-      "detail": "資料庫真數 15289 · 已核對 4 個鏡像 · 不一致 0 個 · 讀不到 0 個。S209 定案：片段數一律由資料庫讀真數，不得靠加減推算",
+      "detail": "資料庫真數 15290 · 已核對 4 個鏡像 · 不一致 0 個 · 讀不到 0 個。S209 定案：片段數一律由資料庫讀真數，不得靠加減推算",
       "offenders": [],
       "offender_total": 0
     },
