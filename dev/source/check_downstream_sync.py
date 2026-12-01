@@ -163,7 +163,9 @@ def scan(sources: list, base: str | None, since: str) -> list:
     lib = library_entries()
     gl = GUIDELINES.read_text(encoding="utf-8")
     log = json.loads(UPDATE_LOG.read_text(encoding="utf-8"))["entries"]
-    bundle = json.loads(CHECKLISTS.read_text(encoding="utf-8"))
+    # S259: checklists_bundle.json was deleted with the annotation feature in S255 (#138);
+    # treat a missing bundle as empty instead of crashing the whole check.
+    bundle = json.loads(CHECKLISTS.read_text(encoding="utf-8")) if CHECKLISTS.exists() else {}
     backend = BACKEND.read_text(encoding="utf-8") if BACKEND.exists() else ""
 
     for sid in sources:

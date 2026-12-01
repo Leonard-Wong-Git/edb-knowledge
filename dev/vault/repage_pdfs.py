@@ -244,6 +244,20 @@ for _sid in REFRESH_S249:
     PILOT_LEGACY[_sid] = [_out if _out.exists() else _old]
     PILOT_OUT[_sid] = _out
 
+# S259 content refresh (Leonard approved dry-run): EDB revised 10 maths curriculum
+# documents in 2026-11 (mathematical modelling; Issues #157/#158). Same shape as
+# REFRESH_S249. url_primary in the registry already points at the 202611 editions;
+# the carried-forward `# url:` header must be updated to match before cb3_b2.
+REFRESH_S259 = ["ma_kla_guide_2017", "ma_sss_cag_2017", "ma_pri_content_2017",
+                "ma_jss_content_2017", "ma_sss_content_2017", "ma_pri_curric_s2_2020",
+                "ma_jss_curric_2020", "ma_sss_curric_comp_2021",
+                "ma_sss_curric_m1_2018", "ma_sss_curric_m2_2018"]
+for _sid in REFRESH_S259:
+    _out = VAULT_DIR / _sid / f"extract_{_sid}_repaged.txt"
+    _old = VAULT_DIR / _sid / f"extract_{_sid}.txt"
+    PILOT_LEGACY[_sid] = [_out if _out.exists() else _old]
+    PILOT_OUT[_sid] = _out
+
 # S242 cover-title refresh (Leonard approved, Issue #72): sdp_guide now points at the
 # 2026-09 aided-school edition (the 2010 URL is 404); iit_ai_framework_2026 was replaced
 # in place upstream on 2026-10-14. iit had a non-repaged extract, so it moves to _repaged.
