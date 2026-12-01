@@ -1,5 +1,5 @@
 # source_id: ma_sss_cag_2017
-# title: 數學課程及評估指引（中四至中六）（2017年12月更新）
+# title: 數學課程及評估指引（中四至中六）（2026年11月更新）
 # fact_type: policy
 # topic_tags: curriculum
 # url: https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/ma/curr/CA_2017_tc_202611.pdf

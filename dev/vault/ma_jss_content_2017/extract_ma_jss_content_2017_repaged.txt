@@ -1,6 +1,6 @@
-# 初中數學科學習內容（數學教育學習領域課程指引補充文件）(2017)
+# 初中數學科學習內容（數學教育學習領域課程指引補充文件）(2017)（2026年11月更新）
 # source_id: ma_jss_content_2017
-# title: 初中數學科學習內容（數學教育學習領域課程指引補充文件）(2017)
+# title: 初中數學科學習內容（數學教育學習領域課程指引補充文件）(2017)（2026年11月更新）
 # fact_type: policy
 # topic_tags: curriculum
 # url: https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/ma/curr/jsmc2017_tc_202611.pdf

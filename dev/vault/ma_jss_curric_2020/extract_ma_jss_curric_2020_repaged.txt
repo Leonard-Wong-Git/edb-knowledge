@@ -1,6 +1,6 @@
-# 初中數學課程闡釋（2020）
+# 初中數學課程闡釋（2020）（2026年11月更新）
 # source_id: ma_jss_curric_2020
-# title: 初中數學課程闡釋（2020）
+# title: 初中數學課程闡釋（2020）（2026年11月更新）
 # fact_type: policy
 # topic_tags: curriculum
 # url: https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/ma/curr/EN_KS3_tc_202611.pdf

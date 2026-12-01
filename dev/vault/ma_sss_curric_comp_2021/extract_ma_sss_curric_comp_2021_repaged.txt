@@ -1,6 +1,6 @@
-# 高中數學課程闡釋（必修部分）（2021年12月更新）
+# 高中數學課程闡釋（必修部分）（2026年11月更新）
 # source_id: ma_sss_curric_comp_2021
-# title: 高中數學課程闡釋（必修部分）（2021年12月更新）
+# title: 高中數學課程闡釋（必修部分）（2026年11月更新）
 # fact_type: policy
 # topic_tags: curriculum
 # url: https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/ma/curr/EN_CP_tc_202611.pdf

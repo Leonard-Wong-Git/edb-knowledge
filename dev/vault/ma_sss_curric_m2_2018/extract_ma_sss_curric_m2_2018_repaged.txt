@@ -1,6 +1,6 @@
-# 高中數學課程闡釋（延伸部分單元二）（2018年8月更新）
+# 高中數學課程闡釋（延伸部分單元二）（2026年11月更新）
 # source_id: ma_sss_curric_m2_2018
-# title: 高中數學課程闡釋（延伸部分單元二）（2018年8月更新）
+# title: 高中數學課程闡釋（延伸部分單元二）（2026年11月更新）
 # fact_type: policy
 # topic_tags: curriculum
 # url: https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/ma/curr/EN_M2_tc_202611.pdf

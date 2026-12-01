@@ -1,6 +1,6 @@
-# 小學數學課程闡釋（第二學習階段）（2020）
+# 小學數學課程闡釋（第二學習階段）（2020）（2026年11月更新）
 # source_id: ma_pri_curric_s2_2020
-# title: 小學數學課程闡釋（第二學習階段）（2020）
+# title: 小學數學課程闡釋（第二學習階段）（2020）（2026年11月更新）
 # fact_type: policy
 # topic_tags: curriculum
 # url: https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/ma/curr/Explanatory%20notes_Pri%20Math_KS2%20(TC)_as%20at%202026.11.27.pdf

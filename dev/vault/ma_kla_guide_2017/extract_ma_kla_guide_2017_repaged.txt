@@ -1,6 +1,6 @@
-# 數學教育學習領域課程指引（小一至中六）（2017）
+# 數學教育學習領域課程指引（小一至中六）（2017）（2026年11月更新）
 # source_id: ma_kla_guide_2017
-# title: 數學教育學習領域課程指引（小一至中六）（2017）
+# title: 數學教育學習領域課程指引（小一至中六）（2017）（2026年11月更新）
 # fact_type: policy
 # topic_tags: curriculum/general
 # url: https://www.edb.gov.hk/attachment/tc/curriculum-development/kla/ma/curr/KLACG_tc_202611.pdf
