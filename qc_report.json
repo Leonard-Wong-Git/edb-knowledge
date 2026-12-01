@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-11-29T19:44:58Z",
-  "overallStatus": "ERROR",
+  "generatedAt": "2026-12-01T00:43:59Z",
+  "overallStatus": "BLOCKER",
   "counts": {
     "chunks": 15224,
-    "PASS": 18,
-    "BLOCKER": 0,
+    "PASS": 17,
+    "BLOCKER": 1,
     "ERROR": 2,
     "WARN": 4,
     "INFO": 1,
@@ -60,15 +60,35 @@
     "measurable": "質素是否可量度"
   },
   "attention": {
-    "collectedAt": "2026-11-29T19:44:58Z",
-    "items": [],
+    "collectedAt": "2026-12-01T00:43:59Z",
+    "items": [
+      {
+        "kind": "freshness-change",
+        "level": "decision",
+        "headline": "EDB 文件內容有更新",
+        "hint": "有來源文件出現變動，待你決定是否更新知識庫。",
+        "since": "2026-11-30T22:10:18Z",
+        "url": "https://github.com/Leonard-Wong-Git/edb-knowledge/issues/157",
+        "number": 157
+      },
+      {
+        "kind": "new-source-discovery",
+        "level": "decision",
+        "headline": "發現新文件",
+        "hint": "EDB 網站出現新文件，待你篩選是否收錄。",
+        "since": "2026-11-30T23:00:11Z",
+        "url": "https://github.com/Leonard-Wong-Git/edb-knowledge/issues/158",
+        "number": 158
+      }
+    ],
     "ignored_outside": 0
   },
   "regressions": [],
   "releaseGate": {
     "status": "FAIL",
-    "summary": "5/13 項達標",
+    "summary": "4/13 項達標",
     "blocking": [
+      "NO_BLOCKER",
       "NO_ERROR_FAIL",
       "PASS_EVAL_LATEST",
       "PASS_EVAL_CHUNK_LAYER",
@@ -83,8 +103,8 @@
         "id": "NO_BLOCKER",
         "label": "沒有攔截級未通過項",
         "kind": "auto",
-        "status": "MET",
-        "detail": "0 項"
+        "status": "NOT_MET",
+        "detail": "SEARCH_PIPELINE_LIVE"
       },
       {
         "id": "NO_ERROR_FAIL",
@@ -179,7 +199,7 @@
       "severity": "BLOCKER",
       "status": "PASS",
       "group": "infra",
-      "detail": "ok=True · commit=56febce · 啟動於 2026-11-29T19:44:48.679Z",
+      "detail": "ok=True · commit=87f7b54 · 啟動於 2026-12-01T00:43:41.261Z",
       "offenders": [],
       "offender_total": 0
     },
@@ -187,9 +207,9 @@
       "id": "SEARCH_PIPELINE_LIVE",
       "label": "真實查詢仍然答得到（不是只看 /health）",
       "severity": "BLOCKER",
-      "status": "PASS",
+      "status": "FAIL",
       "group": "infra",
-      "detail": "探測查詢回傳 3 條片段 · 一次過驗到 key、額度、embedding、Supabase RPC 同路由過濾",
+      "detail": "端點回錯誤：Supabase RPC error 500: {\"code\":\"57014\",\"details\":null,\"hint\":null,\"message\":\"canceling statement due to statement timeout\"}。⚠️ 這種情況下 /health 仍然報 ok:true——它只驗 Channel A 快取",
       "offenders": [],
       "offender_total": 0
     },
