@@ -2354,7 +2354,7 @@
       "access_mode": "public",
       "status": "verified",
       "version_label": "rolling",
-      "last_checked_at": "2026-11-16",
+      "last_checked_at": "2026-12-01",
       "supersedes": null,
       "related_source_ids": [
         "ict_sss_2021"
@@ -2364,14 +2364,14 @@
         "last_modified": null,
         "content_length": "0",
         "etag": null,
-        "content_hash": "47ebc321899655377328a98f6b0804f32272e5d934bca55c7931e7efe19ab9f7",
-        "hash_checked_at": "2026-11-16",
+        "content_hash": "0ecb69c920ead0afb75cef3ef53b69510dfce27f8e918aa15074f8c67262a7cb",
+        "hash_checked_at": "2026-12-01",
         "content_hash_kind": "html-text-v1",
         "doc_links": [
           "https://cs.edb.edcity.hk/file/C_and_A_guide/202106/CS_CAG_S4-6_Chi_2021.pdf",
           "https://cs.edb.edcity.hk/file/C_and_A_guide/202106/CS_CAG_S4-6_Eng_2021.pdf"
         ],
-        "acked_at": "2026-11-16"
+        "acked_at": "2026-12-01"
       }
     },
     {
@@ -3117,19 +3117,19 @@
       "access_mode": "public",
       "status": "verified",
       "version_label": "2025",
-      "last_checked_at": "2026-11-16",
+      "last_checked_at": "2026-12-01",
       "supersedes": null,
       "related_source_ids": [
         "pri_science"
       ],
       "notes": "教師專業發展課程清單。",
       "freshness_metadata": {
-        "last_modified": "Tue, 20 Oct 2026 03:19:54 GMT",
-        "content_length": "261301",
-        "etag": "\"0291be04160dd1:0\"",
-        "content_hash": "c69c607939ff8ad48bec44c49ef5ec5239fb1236afea9beaf837429e41aac1eb",
-        "hash_checked_at": "2026-11-16",
-        "acked_at": "2026-11-16"
+        "last_modified": "Wed, 25 Nov 2026 06:33:35 GMT",
+        "content_length": "263262",
+        "etag": "\"809a2e5a67cdd1:0\"",
+        "content_hash": "7fe16540feb4516cfbd51cd18190a374459211664de65e1b1a428aecee954af8",
+        "hash_checked_at": "2026-12-01",
+        "acked_at": "2026-12-01"
       }
     },
     {
