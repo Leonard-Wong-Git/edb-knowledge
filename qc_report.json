@@ -1,18 +1,18 @@
 {
-  "generatedAt": "2026-12-01T00:43:59Z",
-  "overallStatus": "BLOCKER",
+  "generatedAt": "2026-12-01T16:54:50Z",
+  "overallStatus": "ERROR",
   "counts": {
-    "chunks": 15224,
-    "PASS": 17,
-    "BLOCKER": 1,
-    "ERROR": 2,
-    "WARN": 4,
+    "chunks": 15289,
+    "PASS": 19,
+    "BLOCKER": 0,
+    "ERROR": 3,
+    "WARN": 2,
     "INFO": 1,
     "NOT_MEASURED": 0
   },
   "version": "v3.4.3",
   "corpus": {
-    "chunks": 15224,
+    "chunks": 15289,
     "sources_serving": 299,
     "sources_registered": 317,
     "guidelines_listed": 246,
@@ -60,7 +60,7 @@
     "measurable": "質素是否可量度"
   },
   "attention": {
-    "collectedAt": "2026-12-01T00:43:59Z",
+    "collectedAt": "2026-12-01T16:54:50Z",
     "items": [
       {
         "kind": "freshness-change",
@@ -83,12 +83,26 @@
     ],
     "ignored_outside": 0
   },
-  "regressions": [],
+  "regressions": [
+    {
+      "id": "NO_MIDCLAUSE_START",
+      "label": "切得不會太碎：片段不是由半句開始",
+      "count": 755,
+      "baseline": 744,
+      "over": 11,
+      "top": [
+        "g06（34 條）",
+        "g13（34 條）",
+        "ph_pri_guide_2025（30 條）",
+        "gifted_ge_series（16 條）",
+        "tech_kla_guide_2017（16 條）"
+      ]
+    }
+  ],
   "releaseGate": {
     "status": "FAIL",
-    "summary": "4/13 項達標",
+    "summary": "5/13 項達標",
     "blocking": [
-      "NO_BLOCKER",
       "NO_ERROR_FAIL",
       "PASS_EVAL_LATEST",
       "PASS_EVAL_CHUNK_LAYER",
@@ -103,15 +117,15 @@
         "id": "NO_BLOCKER",
         "label": "沒有攔截級未通過項",
         "kind": "auto",
-        "status": "NOT_MET",
-        "detail": "SEARCH_PIPELINE_LIVE"
+        "status": "MET",
+        "detail": "0 項"
       },
       {
         "id": "NO_ERROR_FAIL",
         "label": "沒有錯誤級 FAIL",
         "kind": "auto",
         "status": "NOT_MET",
-        "detail": "EVAL_LATEST、EVAL_CHUNK_LAYER"
+        "detail": "NO_MIDCLAUSE_START、EVAL_LATEST、EVAL_CHUNK_LAYER"
       },
       {
         "id": "NO_UNMEASURED",
@@ -160,7 +174,7 @@
         "label": "每個 standing WARN 都有 owner、理由、接受期限",
         "kind": "auto",
         "status": "NOT_MET",
-        "detail": "未有 waiver 3 項：NO_TOC_NOISE、BODY_LENGTH_FLOOR、NO_MIDCLAUSE_START"
+        "detail": "未有 waiver 1 項：NO_TOC_NOISE"
       },
       {
         "id": "CORE_SEARCH_CASES",
@@ -199,7 +213,7 @@
       "severity": "BLOCKER",
       "status": "PASS",
       "group": "infra",
-      "detail": "ok=True · commit=87f7b54 · 啟動於 2026-12-01T00:43:41.261Z",
+      "detail": "ok=True · commit=87f7b54 · 啟動於 2026-12-01T16:48:55.789Z",
       "offenders": [],
       "offender_total": 0
     },
@@ -207,9 +221,9 @@
       "id": "SEARCH_PIPELINE_LIVE",
       "label": "真實查詢仍然答得到（不是只看 /health）",
       "severity": "BLOCKER",
-      "status": "FAIL",
+      "status": "PASS",
       "group": "infra",
-      "detail": "端點回錯誤：Supabase RPC error 500: {\"code\":\"57014\",\"details\":null,\"hint\":null,\"message\":\"canceling statement due to statement timeout\"}。⚠️ 這種情況下 /health 仍然報 ok:true——它只驗 Channel A 快取",
+      "detail": "探測查詢回傳 3 條片段 · 一次過驗到 key、額度、embedding、Supabase RPC 同路由過濾",
       "offenders": [],
       "offender_total": 0
     },
@@ -229,7 +243,7 @@
       "severity": "ERROR",
       "status": "PASS",
       "group": "infra",
-      "detail": "資料庫真數 15224 · 已核對 4 個鏡像 · 不一致 0 個 · 讀不到 0 個。S209 定案：片段數一律由資料庫讀真數，不得靠加減推算",
+      "detail": "資料庫真數 15289 · 已核對 4 個鏡像 · 不一致 0 個 · 讀不到 0 個。S209 定案：片段數一律由資料庫讀真數，不得靠加減推算",
       "offenders": [],
       "offender_total": 0
     },
@@ -318,26 +332,24 @@
       "id": "BODY_LENGTH_FLOOR",
       "label": "片段正文不少於 60 字",
       "severity": "WARN",
-      "status": "WARN",
+      "status": "PASS",
       "group": "chunk",
-      "detail": "6 · 與基準 6 相同（未惡化，但仍在服務中） · 逐條讀過：現存者全部是表格標題行（例如「全日制資助小學教學人員編制（由 2022/23 學年起生效）」），屬正常，不是斷句",
+      "detail": "4 · 低於基準 6（−2，已改善） · 逐條讀過：現存者全部是表格標題行（例如「全日制資助小學教學人員編制（由 2022/23 學年起生效）」），屬正常，不是斷句",
       "offenders": [
-        "ma_jss_curric_2020：初中數學課程闡釋教育局課程發展處數學教育組二零二零年",
-        "ma_sss_curric_comp_2021：教育局課程發展處數學教育組二零零九年（二零二一年十二月更新）高中數學課程闡釋:",
         "staff_est_pri：日制小學主任級教師職位數目由每4班設1個主任級教師職位，改善為每4名教師設1個主",
         "staff_est_pri：全日制資助小學教學人員編制（由2022/23學年起生效）",
         "staff_est_pri：半日制資助小學教學人員編制（由2022/23學年起生效）",
         "staff_est_sp_sch_pri：資助特殊學校小學部教學人員編制（由2022/23學年起生效）"
       ],
-      "offender_total": 6
+      "offender_total": 4
     },
     {
       "id": "NO_MIDCLAUSE_START",
       "label": "切得不會太碎：片段不是由半句開始",
       "severity": "ERROR",
-      "status": "WARN",
+      "status": "FAIL",
       "group": "cutting",
-      "detail": "744 · 與基準 744 相同（未惡化，但仍在服務中） · 由半句開始的片段餵給合成器，正是 S211「片段由半行開始」那一類缺陷",
+      "detail": "755 · 高於基準 744（+11） · 由半句開始的片段餵給合成器，正是 S211「片段由半行開始」那一類缺陷",
       "offenders": [
         "g06（34 條）",
         "g13（34 條）",
@@ -348,11 +360,11 @@
         "kg_operation_manual_2026（14 條）",
         "va_sss_2015（14 條）",
         "edbcm060_2026（13 條）",
+        "ma_kla_guide_2017（13 條）",
         "sag_2025_11（13 條）",
-        "g19（12 條）",
-        "g35（12 條）"
+        "g19（12 條）"
       ],
-      "offender_total": 744
+      "offender_total": 755
     },
     {
       "id": "TABLE_ROW_INTEGRITY",
@@ -370,22 +382,22 @@
       "severity": "INFO",
       "status": "INFO",
       "group": "cutting",
-      "detail": "1825 條（12.0%）跨越分頁。散文跨頁是正常的，所以此項只記錄不判分；要判「切得太粗」須先有 content_kind 標註（Open Priority ④），現時未有",
+      "detail": "1915 條（12.5%）跨越分頁。散文跨頁是正常的，所以此項只記錄不判分；要判「切得太粗」須先有 content_kind 標註（Open Priority ④），現時未有",
       "offenders": [
         "g13（105 條）",
         "tech_kla_guide_2017（62 條）",
         "g16（55 條）",
         "g06（50 條）",
+        "ma_kla_guide_2017（49 條）",
         "ma_pri_content_2017（45 條）",
         "ict_sss_2007_2015（43 條）",
         "ph_pri_guide_2025（40 條）",
+        "ma_sss_cag_2017（37 條）",
         "g35（36 條）",
         "gifted_ge_series（36 條）",
-        "ma_sss_cag_2017（36 條）",
-        "chi_hist_sss_2007_2015（34 條）",
-        "ma_sss_content_2017（33 條）"
+        "chi_hist_sss_2007_2015（34 條）"
       ],
-      "offender_total": 1825
+      "offender_total": 1915
     },
     {
       "id": "EVAL_LATEST",
