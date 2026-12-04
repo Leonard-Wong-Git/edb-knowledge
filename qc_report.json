@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-03T14:14:04Z",
+  "generatedAt": "2026-12-04T14:34:45Z",
   "overallStatus": "ERROR",
   "counts": {
     "chunks": 15290,
@@ -60,8 +60,17 @@
     "measurable": "質素是否可量度"
   },
   "attention": {
-    "collectedAt": "2026-12-03T14:14:04Z",
+    "collectedAt": "2026-12-04T14:34:45Z",
     "items": [
+      {
+        "kind": "monitor-watchdog",
+        "level": "alarm",
+        "headline": "自動監察停了",
+        "hint": "負責定期檢查的程序停了或連續失敗，需要處理。",
+        "since": "2026-12-04T14:33:18Z",
+        "url": "https://github.com/Leonard-Wong-Git/edb-knowledge/issues/164",
+        "number": 164
+      },
       {
         "kind": "freshness-change",
         "level": "decision",
@@ -222,7 +231,7 @@
       "severity": "BLOCKER",
       "status": "PASS",
       "group": "infra",
-      "detail": "ok=True · commit=87f7b54 · 啟動於 2026-12-03T14:13:55.155Z",
+      "detail": "ok=True · commit=87f7b54 · 啟動於 2026-12-04T14:34:35.456Z",
       "offenders": [],
       "offender_total": 0
     },
