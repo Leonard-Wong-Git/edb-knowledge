@@ -2,7 +2,7 @@
   "_meta": {
     "version": "0.1.0",
     "created": "2026-04-10",
-    "updated": "2026-12-01",
+    "updated": "2026-12-07",
     "description": "Phase 1 source registry for the K1 LLM-wiki workflow. Seeds spine sources plus existing guideline sources and records the first lightweight trust-gate policy. User-added sources begin from stat_edb_figures onward."
   },
   "trust_gate_policy": {
@@ -9910,17 +9910,17 @@
       "access_mode": "public",
       "status": "verified",
       "version_label": "2020",
-      "last_checked_at": "2026-12-01",
+      "last_checked_at": "2026-12-07",
       "supersedes": null,
       "parent_source_id": "ma_curr_index",
       "notes": "S255（Leonard 2026-11-22 批准入庫）：數學教育學習領域課程文件頁所列課程闡釋，此前只在 catalogue。PyMuPDF 逐頁抽取 58 頁；私用區字元為原文數學符號字型，保留原樣。路由：curriculum。",
       "freshness_metadata": {
-        "last_modified": "Thu, 26 Nov 2026 04:00:03 GMT",
-        "content_length": "1629796",
-        "etag": "\"8023449d5a7ddd1:0\"",
-        "content_hash": "adf9c3d61b4b4f541b911057a142a45cf433f870c9543d5ee60472296656fe9d",
-        "hash_checked_at": "2026-12-01",
-        "acked_at": "2026-12-01"
+        "last_modified": "Wed, 02 Dec 2026 07:17:56 GMT",
+        "content_length": "1649478",
+        "etag": "\"0aa9a402d82dd1:0\"",
+        "content_hash": "285902f048a879dc1a9e5e11e634f7a49e60b3b7cfa8df48f3fa6e98715266dc",
+        "hash_checked_at": "2026-12-07",
+        "acked_at": "2026-12-07"
       }
     },
     {
