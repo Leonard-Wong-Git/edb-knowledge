@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-14T02:59:51Z",
+  "generatedAt": "2026-12-15T09:13:20Z",
   "overallStatus": "ERROR",
   "counts": {
     "chunks": 15290,
@@ -60,7 +60,7 @@
     "measurable": "質素是否可量度"
   },
   "attention": {
-    "collectedAt": "2026-12-14T02:59:51Z",
+    "collectedAt": "2026-12-15T09:13:20Z",
     "items": [
       {
         "kind": "monitor-watchdog",
@@ -79,15 +79,6 @@
         "since": "2026-11-30T22:10:18Z",
         "url": "https://github.com/Leonard-Wong-Git/edb-knowledge/issues/157",
         "number": 157
-      },
-      {
-        "kind": "new-source-discovery",
-        "level": "decision",
-        "headline": "發現新文件",
-        "hint": "EDB 網站出現新文件，待你篩選是否收錄。",
-        "since": "2026-11-30T23:00:11Z",
-        "url": "https://github.com/Leonard-Wong-Git/edb-knowledge/issues/158",
-        "number": 158
       },
       {
         "kind": "qc-regression",
@@ -231,7 +222,7 @@
       "severity": "BLOCKER",
       "status": "PASS",
       "group": "infra",
-      "detail": "ok=True · commit=87f7b54 · 啟動於 2026-12-14T02:59:41.005Z",
+      "detail": "ok=True · commit=87f7b54 · 啟動於 2026-12-15T09:13:11.497Z",
       "offenders": [],
       "offender_total": 0
     },
