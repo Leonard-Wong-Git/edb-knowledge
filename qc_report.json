@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-17T17:28:59Z",
-  "overallStatus": "ERROR",
+  "generatedAt": "2026-12-18T17:14:13Z",
+  "overallStatus": "BLOCKER",
   "counts": {
     "chunks": 15290,
-    "PASS": 19,
-    "BLOCKER": 0,
+    "PASS": 17,
+    "BLOCKER": 2,
     "ERROR": 3,
     "WARN": 2,
     "INFO": 1,
@@ -60,7 +60,7 @@
     "measurable": "質素是否可量度"
   },
   "attention": {
-    "collectedAt": "2026-12-17T17:28:59Z",
+    "collectedAt": "2026-12-18T17:14:13Z",
     "items": [
       {
         "kind": "monitor-watchdog",
@@ -110,8 +110,9 @@
   ],
   "releaseGate": {
     "status": "FAIL",
-    "summary": "5/13 項達標",
+    "summary": "4/13 項達標",
     "blocking": [
+      "NO_BLOCKER",
       "NO_ERROR_FAIL",
       "PASS_EVAL_LATEST",
       "PASS_EVAL_CHUNK_LAYER",
@@ -126,8 +127,8 @@
         "id": "NO_BLOCKER",
         "label": "沒有攔截級未通過項",
         "kind": "auto",
-        "status": "MET",
-        "detail": "0 項"
+        "status": "NOT_MET",
+        "detail": "BACKEND_HEALTH、SEARCH_PIPELINE_LIVE"
       },
       {
         "id": "NO_ERROR_FAIL",
@@ -220,9 +221,9 @@
       "id": "BACKEND_HEALTH",
       "label": "後端服務可達",
       "severity": "BLOCKER",
-      "status": "PASS",
+      "status": "FAIL",
       "group": "infra",
-      "detail": "ok=True · commit=87f7b54 · 啟動於 2026-12-17T17:16:09.897Z",
+      "detail": "/health 無回應",
       "offenders": [],
       "offender_total": 0
     },
@@ -230,9 +231,9 @@
       "id": "SEARCH_PIPELINE_LIVE",
       "label": "真實查詢仍然答得到（不是只看 /health）",
       "severity": "BLOCKER",
-      "status": "PASS",
+      "status": "FAIL",
       "group": "infra",
-      "detail": "探測查詢回傳 3 條片段 · 一次過驗到 key、額度、embedding、Supabase RPC 同路由過濾",
+      "detail": "端點回錯誤：The read operation timed out。⚠️ 這種情況下 /health 仍然報 ok:true——它只驗 Channel A 快取",
       "offenders": [],
       "offender_total": 0
     },
