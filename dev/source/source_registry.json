@@ -10088,6 +10088,31 @@
       "expiry_basis": null,
       "covers_period": null,
       "notes": "(auto, Option A executor) EDBCM223/2026. route=finance, Tier 1. watcher→prepare→approve→execute. Channel B vault_extract."
+    },
+    {
+      "source_id": "edbcm229_2026",
+      "title": "有關兒童及青少年使用電子屏幕及社交媒體的健康建議",
+      "title_en": null,
+      "title_short": "有關兒童及青少年使用電子屏幕及社交媒體的健康建議",
+      "url_landing": "https://applications.edb.gov.hk/circular/upload/EDBCM/EDBCM26229C.pdf",
+      "url_primary": "https://applications.edb.gov.hk/circular/upload/EDBCM/EDBCM26229C.pdf",
+      "source_type": "pdf",
+      "authority": "edb",
+      "spine": false,
+      "topic_tags": [
+        "curriculum"
+      ],
+      "access_mode": "public",
+      "status": "verified",
+      "version_label": "2026",
+      "last_checked_at": "2026-12-23",
+      "supersedes": null,
+      "related_source_ids": [],
+      "lifecycle": "reference",
+      "expires_on": null,
+      "expiry_basis": null,
+      "covers_period": null,
+      "notes": "(auto, Option A executor) EDBCM229/2026. route=digital_education, Tier 2. watcher→prepare→approve→execute. Channel B vault_extract."
     }
   ]
 }
