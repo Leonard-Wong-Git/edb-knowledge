@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-12-23T01:22:59Z",
+  "generatedAt": "2026-12-23T18:25:24Z",
   "overallStatus": "ERROR",
   "counts": {
     "chunks": 15322,
-    "PASS": 16,
+    "PASS": 18,
     "BLOCKER": 0,
-    "ERROR": 5,
+    "ERROR": 3,
     "WARN": 3,
     "INFO": 1,
     "NOT_MEASURED": 0
@@ -13,10 +13,10 @@
   "version": "v3.4.3",
   "corpus": {
     "chunks": 15322,
-    "sources_serving": 301,
-    "sources_registered": 319,
+    "sources_serving": 302,
+    "sources_registered": 320,
     "guidelines_listed": 246,
-    "distinct_urls": 340,
+    "distinct_urls": 341,
     "largest_sources": [
       {
         "source_id": "coa_ss_e",
@@ -60,7 +60,7 @@
     "measurable": "質素是否可量度"
   },
   "attention": {
-    "collectedAt": "2026-12-23T01:22:59Z",
+    "collectedAt": "2026-12-23T18:25:24Z",
     "items": [
       {
         "kind": "monitor-watchdog",
@@ -94,16 +94,6 @@
   },
   "regressions": [
     {
-      "id": "NO_DUPLICATE_CHUNKS",
-      "label": "沒有兩個來源載住逐字相同的片段",
-      "count": 3,
-      "baseline": 0,
-      "over": 3,
-      "top": [
-        "icac_school_governance：3 組"
-      ]
-    },
-    {
       "id": "NO_MIDCLAUSE_START",
       "label": "切得不會太碎：片段不是由半句開始",
       "count": 756,
@@ -120,12 +110,11 @@
   ],
   "releaseGate": {
     "status": "FAIL",
-    "summary": "4/13 項達標",
+    "summary": "5/13 項達標",
     "blocking": [
       "NO_ERROR_FAIL",
       "PASS_EVAL_LATEST",
       "PASS_EVAL_CHUNK_LAYER",
-      "PASS_MIRROR_CONSISTENCY",
       "WARNS_OWNED",
       "CORE_SEARCH_CASES",
       "ANSWER_FACT_SPOTCHECK",
@@ -145,7 +134,7 @@
         "label": "沒有錯誤級 FAIL",
         "kind": "auto",
         "status": "NOT_MET",
-        "detail": "MIRROR_CONSISTENCY、NO_DUPLICATE_CHUNKS、NO_MIDCLAUSE_START、EVAL_LATEST、EVAL_CHUNK_LAYER"
+        "detail": "NO_MIDCLAUSE_START、EVAL_LATEST、EVAL_CHUNK_LAYER"
       },
       {
         "id": "NO_UNMEASURED",
@@ -186,8 +175,8 @@
         "id": "PASS_MIRROR_CONSISTENCY",
         "label": "MIRROR_CONSISTENCY 必須 PASS",
         "kind": "auto",
-        "status": "NOT_MET",
-        "detail": "FAIL"
+        "status": "MET",
+        "detail": "PASS"
       },
       {
         "id": "WARNS_OWNED",
@@ -233,7 +222,7 @@
       "severity": "BLOCKER",
       "status": "PASS",
       "group": "infra",
-      "detail": "ok=True · commit=529b23a · 啟動於 2026-12-23T01:22:44.138Z",
+      "detail": "ok=True · commit=7a8d41a · 啟動於 2026-12-23T18:25:01.146Z",
       "offenders": [],
       "offender_total": 0
     },
@@ -261,16 +250,11 @@
       "id": "MIRROR_CONSISTENCY",
       "label": "七個對外片段數鏡像與資料庫真數一致",
       "severity": "ERROR",
-      "status": "FAIL",
+      "status": "PASS",
       "group": "infra",
-      "detail": "資料庫真數 15322 · 已核對 4 個鏡像 · 不一致 4 個 · 讀不到 0 個。S209 定案：片段數一律由資料庫讀真數，不得靠加減推算",
-      "offenders": [
-        "app.html：-1",
-        "index.html：-1",
-        "stats.json：-1",
-        "README.md：-1"
-      ],
-      "offender_total": 4
+      "detail": "資料庫真數 15322 · 已核對 4 個鏡像 · 不一致 0 個 · 讀不到 0 個。S209 定案：片段數一律由資料庫讀真數，不得靠加減推算",
+      "offenders": [],
+      "offender_total": 0
     },
     {
       "id": "ANCHOR_URL_PRESENT",
@@ -326,13 +310,11 @@
       "id": "NO_DUPLICATE_CHUNKS",
       "label": "沒有兩個來源載住逐字相同的片段",
       "severity": "ERROR",
-      "status": "FAIL",
+      "status": "PASS",
       "group": "chunk",
-      "detail": "重複組 3 · 高於基準 0（+3） · 多出的副本 3 條 · 重複全部跨來源（同一來源內 0 組），即問題出在登記了兩次的文件，不是切片器。⚠️ 此數是下限：只捉逐字相同的片段。同一份 PDF 分兩次抽取會切出不同邊界，雜湊就不同 —— kgecg_2017 與 g29 是同一份《幼稚園教育課程指引（2017）》，108 對 107 條，逐字相同 0 條，本檢查完全看不見",
-      "offenders": [
-        "icac_school_governance：3 組"
-      ],
-      "offender_total": 3
+      "detail": "重複組 0 · 無此缺陷（基準 0） · 多出的副本 0 條 · 重複全部跨來源（同一來源內 0 組），即問題出在登記了兩次的文件，不是切片器。⚠️ 此數是下限：只捉逐字相同的片段。同一份 PDF 分兩次抽取會切出不同邊界，雜湊就不同 —— kgecg_2017 與 g29 是同一份《幼稚園教育課程指引（2017）》，108 對 107 條，逐字相同 0 條，本檢查完全看不見",
+      "offenders": [],
+      "offender_total": 0
     },
     {
       "id": "NO_TOC_NOISE",
@@ -409,7 +391,7 @@
       "severity": "INFO",
       "status": "INFO",
       "group": "cutting",
-      "detail": "1918 條（12.5%）跨越分頁。散文跨頁是正常的，所以此項只記錄不判分；要判「切得太粗」須先有 content_kind 標註（Open Priority ④），現時未有",
+      "detail": "1917 條（12.5%）跨越分頁。散文跨頁是正常的，所以此項只記錄不判分；要判「切得太粗」須先有 content_kind 標註（Open Priority ④），現時未有",
       "offenders": [
         "g13（105 條）",
         "tech_kla_guide_2017（62 條）",
@@ -424,7 +406,7 @@
         "gifted_ge_series（36 條）",
         "chi_hist_sss_2007_2015（34 條）"
       ],
-      "offender_total": 1918
+      "offender_total": 1917
     },
     {
       "id": "EVAL_LATEST",
@@ -512,12 +494,13 @@
       "severity": "WARN",
       "status": "FAIL",
       "group": "pointing",
-      "detail": "2 個來源 / 29 條片段 · 要逐個判斷該不該公開瀏覽，屬人手閘，不能自動修",
+      "detail": "3 個來源 / 32 條片段 · 要逐個判斷該不該公開瀏覽，屬人手閘，不能自動修",
       "offenders": [
         "edbcm227_2026（20 條）公帑資助小學 滙流升級計劃",
-        "edbcm223_2026（9 條）資助學校教員及校長延任"
+        "edbcm223_2026（9 條）資助學校教員及校長延任",
+        "edbcm229_2026（3 條）有關兒童及青少年使用電子屏幕及社交媒體的健康建議"
       ],
-      "offender_total": 2
+      "offender_total": 3
     },
     {
       "id": "MOJIBAKE",
