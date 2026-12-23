@@ -10063,6 +10063,31 @@
       "expiry_basis": null,
       "covers_period": null,
       "notes": "(auto, Option A executor) EDBCM227/2026. route=finance, Tier 2. watcher→prepare→approve→execute. Channel B vault_extract."
+    },
+    {
+      "source_id": "edbcm223_2026",
+      "title": "資助學校教員及校長延任",
+      "title_en": null,
+      "title_short": "資助學校教員及校長延任",
+      "url_landing": "https://applications.edb.gov.hk/circular/upload/EDBCM/EDBCM26223C.pdf",
+      "url_primary": "https://applications.edb.gov.hk/circular/upload/EDBCM/EDBCM26223C.pdf",
+      "source_type": "pdf",
+      "authority": "edb",
+      "spine": false,
+      "topic_tags": [
+        "hr"
+      ],
+      "access_mode": "public",
+      "status": "verified",
+      "version_label": "2026",
+      "last_checked_at": "2026-12-23",
+      "supersedes": null,
+      "related_source_ids": [],
+      "lifecycle": "reference",
+      "expires_on": null,
+      "expiry_basis": null,
+      "covers_period": null,
+      "notes": "(auto, Option A executor) EDBCM223/2026. route=finance, Tier 1. watcher→prepare→approve→execute. Channel B vault_extract."
     }
   ]
 }
