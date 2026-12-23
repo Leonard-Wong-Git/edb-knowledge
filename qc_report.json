@@ -1,22 +1,22 @@
 {
-  "generatedAt": "2026-12-22T18:34:02Z",
+  "generatedAt": "2026-12-23T01:20:25Z",
   "overallStatus": "ERROR",
   "counts": {
-    "chunks": 15290,
-    "PASS": 19,
+    "chunks": 15310,
+    "PASS": 18,
     "BLOCKER": 0,
     "ERROR": 3,
-    "WARN": 2,
+    "WARN": 3,
     "INFO": 1,
     "NOT_MEASURED": 0
   },
   "version": "v3.4.3",
   "corpus": {
-    "chunks": 15290,
-    "sources_serving": 299,
-    "sources_registered": 317,
+    "chunks": 15310,
+    "sources_serving": 300,
+    "sources_registered": 318,
     "guidelines_listed": 246,
-    "distinct_urls": 338,
+    "distinct_urls": 339,
     "largest_sources": [
       {
         "source_id": "coa_ss_e",
@@ -60,7 +60,7 @@
     "measurable": "質素是否可量度"
   },
   "attention": {
-    "collectedAt": "2026-12-22T18:34:02Z",
+    "collectedAt": "2026-12-23T01:20:25Z",
     "items": [
       {
         "kind": "monitor-watchdog",
@@ -96,9 +96,9 @@
     {
       "id": "NO_MIDCLAUSE_START",
       "label": "切得不會太碎：片段不是由半句開始",
-      "count": 755,
+      "count": 756,
       "baseline": 744,
-      "over": 11,
+      "over": 12,
       "top": [
         "g06（34 條）",
         "g13（34 條）",
@@ -222,7 +222,7 @@
       "severity": "BLOCKER",
       "status": "PASS",
       "group": "infra",
-      "detail": "ok=True · commit=87f7b54 · 啟動於 2026-12-22T18:33:55.215Z",
+      "detail": "ok=True · commit=cb6b0a3 · 啟動於 2026-12-23T01:19:59.139Z",
       "offenders": [],
       "offender_total": 0
     },
@@ -252,7 +252,7 @@
       "severity": "ERROR",
       "status": "PASS",
       "group": "infra",
-      "detail": "資料庫真數 15290 · 已核對 4 個鏡像 · 不一致 0 個 · 讀不到 0 個。S209 定案：片段數一律由資料庫讀真數，不得靠加減推算",
+      "detail": "資料庫真數 15310 · 已核對 4 個鏡像 · 不一致 0 個 · 讀不到 0 個。S209 定案：片段數一律由資料庫讀真數，不得靠加減推算",
       "offenders": [],
       "offender_total": 0
     },
@@ -358,7 +358,7 @@
       "severity": "ERROR",
       "status": "FAIL",
       "group": "cutting",
-      "detail": "755 · 高於基準 744（+11） · 由半句開始的片段餵給合成器，正是 S211「片段由半行開始」那一類缺陷",
+      "detail": "756 · 高於基準 744（+12） · 由半句開始的片段餵給合成器，正是 S211「片段由半行開始」那一類缺陷",
       "offenders": [
         "g06（34 條）",
         "g13（34 條）",
@@ -373,7 +373,7 @@
         "sag_2025_11（13 條）",
         "g19（12 條）"
       ],
-      "offender_total": 755
+      "offender_total": 756
     },
     {
       "id": "TABLE_ROW_INTEGRITY",
@@ -391,7 +391,7 @@
       "severity": "INFO",
       "status": "INFO",
       "group": "cutting",
-      "detail": "1915 條（12.5%）跨越分頁。散文跨頁是正常的，所以此項只記錄不判分；要判「切得太粗」須先有 content_kind 標註（Open Priority ④），現時未有",
+      "detail": "1916 條（12.5%）跨越分頁。散文跨頁是正常的，所以此項只記錄不判分；要判「切得太粗」須先有 content_kind 標註（Open Priority ④），現時未有",
       "offenders": [
         "g13（105 條）",
         "tech_kla_guide_2017（62 條）",
@@ -406,7 +406,7 @@
         "gifted_ge_series（36 條）",
         "chi_hist_sss_2007_2015（34 條）"
       ],
-      "offender_total": 1915
+      "offender_total": 1916
     },
     {
       "id": "EVAL_LATEST",
@@ -492,11 +492,13 @@
       "id": "REGISTRY_UNLISTED",
       "label": "搜尋得到，但「📚EDB指引」瀏覽不到",
       "severity": "WARN",
-      "status": "PASS",
+      "status": "FAIL",
       "group": "pointing",
-      "detail": "0 個來源 / 0 條片段 · 要逐個判斷該不該公開瀏覽，屬人手閘，不能自動修",
-      "offenders": [],
-      "offender_total": 0
+      "detail": "1 個來源 / 20 條片段 · 要逐個判斷該不該公開瀏覽，屬人手閘，不能自動修",
+      "offenders": [
+        "edbcm227_2026（20 條）公帑資助小學 滙流升級計劃"
+      ],
+      "offender_total": 1
     },
     {
       "id": "MOJIBAKE",
