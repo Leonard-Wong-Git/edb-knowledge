@@ -2,7 +2,7 @@
   "_meta": {
     "version": "0.1.0",
     "created": "2026-04-10",
-    "updated": "2026-12-07",
+    "updated": "2026-12-23",
     "description": "Phase 1 source registry for the K1 LLM-wiki workflow. Seeds spine sources plus existing guideline sources and records the first lightweight trust-gate policy. User-added sources begin from stat_edb_figures onward."
   },
   "trust_gate_policy": {
@@ -10038,6 +10038,31 @@
         "hash_checked_at": "2026-12-01",
         "acked_at": "2026-12-01"
       }
+    },
+    {
+      "source_id": "edbcm227_2026",
+      "title": "公帑資助小學 滙流升級計劃",
+      "title_en": null,
+      "title_short": "公帑資助小學 滙流升級計劃",
+      "url_landing": "https://applications.edb.gov.hk/circular/upload/EDBCM/EDBCM26227C.pdf",
+      "url_primary": "https://applications.edb.gov.hk/circular/upload/EDBCM/EDBCM26227C.pdf",
+      "source_type": "pdf",
+      "authority": "edb",
+      "spine": false,
+      "topic_tags": [
+        "finance"
+      ],
+      "access_mode": "public",
+      "status": "verified",
+      "version_label": "2026",
+      "last_checked_at": "2026-12-23",
+      "supersedes": null,
+      "related_source_ids": [],
+      "lifecycle": "reference",
+      "expires_on": null,
+      "expiry_basis": null,
+      "covers_period": null,
+      "notes": "(auto, Option A executor) EDBCM227/2026. route=finance, Tier 2. watcher→prepare→approve→execute. Channel B vault_extract."
     }
   ]
 }
