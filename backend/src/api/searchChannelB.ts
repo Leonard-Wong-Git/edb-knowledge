@@ -252,6 +252,7 @@ const SOURCE_SETS: Record<string, string[]> = {
     "edbcm156_2026",              // (auto) Option A watcher ingest
     // S250 — was in no SOURCE_SET (see curriculum note).
     "debp_leaflet",  // 中小學數字教育發展藍圖（三摺頁小冊子）
+    "edbcm229_2026",              // (auto) Option A watcher ingest
   ],
   /**
    * S241 — 小學資訊與創新科技科 (iit route): the 2026年10月 framework (59 chunks) and the
@@ -1797,6 +1798,7 @@ const SPOTLIGHT_SOURCE_IDS: string[] = [
   "edbcm203_2026", // (auto) Option A watcher ingest — prune once it surfaces via ANN
   "edbcm227_2026", // (auto) Option A watcher ingest — prune once it surfaces via ANN
   "edbcm223_2026", // (auto) Option A watcher ingest — prune once it surfaces via ANN
+  "edbcm229_2026", // (auto) Option A watcher ingest — prune once it surfaces via ANN
   // ack:spotlight:end
 ];
 
