@@ -409,6 +409,7 @@ const SOURCE_SETS: Record<string, string[]> = {
     "edbcm134_2026",              // (auto) Option A watcher ingest
     "edbcm142_2026",              // (auto) Option A watcher ingest
     "edbcm197_2026",              // (auto) Option A watcher ingest
+    "edbcm227_2026",              // (auto) Option A watcher ingest
   ],
 
   /**
@@ -1793,6 +1794,7 @@ const SPOTLIGHT_SOURCE_IDS: string[] = [
   "edbcm197_2026", // (auto) Option A watcher ingest — prune once it surfaces via ANN
   "edbcm198_2026", // (auto) Option A watcher ingest — prune once it surfaces via ANN
   "edbcm203_2026", // (auto) Option A watcher ingest — prune once it surfaces via ANN
+  "edbcm227_2026", // (auto) Option A watcher ingest — prune once it surfaces via ANN
   // ack:spotlight:end
 ];
 
