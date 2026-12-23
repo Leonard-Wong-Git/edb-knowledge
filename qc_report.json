@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T18:25:24Z",
+  "generatedAt": "2026-12-23T18:28:09Z",
   "overallStatus": "ERROR",
   "counts": {
     "chunks": 15322,
@@ -60,7 +60,7 @@
     "measurable": "質素是否可量度"
   },
   "attention": {
-    "collectedAt": "2026-12-23T18:25:24Z",
+    "collectedAt": "2026-12-23T18:28:09Z",
     "items": [
       {
         "kind": "monitor-watchdog",
