@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T17:40:05Z",
+  "generatedAt": "2026-12-28T19:58:25Z",
   "overallStatus": "ERROR",
   "counts": {
     "chunks": 15322,
@@ -60,7 +60,7 @@
     "measurable": "質素是否可量度"
   },
   "attention": {
-    "collectedAt": "2026-12-27T17:40:05Z",
+    "collectedAt": "2026-12-28T19:58:25Z",
     "items": [
       {
         "kind": "monitor-watchdog",
@@ -222,7 +222,7 @@
       "severity": "BLOCKER",
       "status": "PASS",
       "group": "infra",
-      "detail": "ok=True · commit=7a8d41a · 啟動於 2026-12-27T17:27:39.477Z",
+      "detail": "ok=True · commit=7a8d41a · 啟動於 2026-12-28T19:58:12.810Z",
       "offenders": [],
       "offender_total": 0
     },
