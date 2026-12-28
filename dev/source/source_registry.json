@@ -2,7 +2,7 @@
   "_meta": {
     "version": "0.1.0",
     "created": "2026-04-10",
-    "updated": "2026-12-23",
+    "updated": "2026-12-28",
     "description": "Phase 1 source registry for the K1 LLM-wiki workflow. Seeds spine sources plus existing guideline sources and records the first lightweight trust-gate policy. User-added sources begin from stat_edb_figures onward."
   },
   "trust_gate_policy": {
@@ -10055,14 +10055,21 @@
       "access_mode": "public",
       "status": "verified",
       "version_label": "2026",
-      "last_checked_at": "2026-12-23",
+      "last_checked_at": "2026-12-28",
       "supersedes": null,
       "related_source_ids": [],
       "lifecycle": "reference",
       "expires_on": null,
       "expiry_basis": null,
       "covers_period": null,
-      "notes": "(auto, Option A executor) EDBCM227/2026. route=finance, Tier 2. watcher→prepare→approve→execute. Channel B vault_extract."
+      "notes": "(auto, Option A executor) EDBCM227/2026. route=finance, Tier 2. watcher→prepare→approve→execute. Channel B vault_extract.",
+      "freshness_metadata": {
+        "last_modified": "Mon, 21 Dec 2026 07:01:42 GMT",
+        "content_length": "492643",
+        "etag": "\"50cc1c221991dd1:0\"",
+        "content_hash": "e2f50f2c5133019328b00f60672e790fa870f3e7092a0ffd13f897ef7f0106d5",
+        "hash_checked_at": "2026-12-28"
+      }
     },
     {
       "source_id": "edbcm223_2026",
@@ -10080,14 +10087,21 @@
       "access_mode": "public",
       "status": "verified",
       "version_label": "2026",
-      "last_checked_at": "2026-12-23",
+      "last_checked_at": "2026-12-28",
       "supersedes": null,
       "related_source_ids": [],
       "lifecycle": "reference",
       "expires_on": null,
       "expiry_basis": null,
       "covers_period": null,
-      "notes": "(auto, Option A executor) EDBCM223/2026. route=finance, Tier 1. watcher→prepare→approve→execute. Channel B vault_extract."
+      "notes": "(auto, Option A executor) EDBCM223/2026. route=finance, Tier 1. watcher→prepare→approve→execute. Channel B vault_extract.",
+      "freshness_metadata": {
+        "last_modified": "Wed, 16 Dec 2026 07:37:29 GMT",
+        "content_length": "328233",
+        "etag": "\"54c3b04d308ddd1:0\"",
+        "content_hash": "f83ec6f07d9f44b012028f2f204362f0b3c5b10fe8c75452bdb35b2cafd427e8",
+        "hash_checked_at": "2026-12-28"
+      }
     },
     {
       "source_id": "edbcm229_2026",
@@ -10105,14 +10119,21 @@
       "access_mode": "public",
       "status": "verified",
       "version_label": "2026",
-      "last_checked_at": "2026-12-23",
+      "last_checked_at": "2026-12-28",
       "supersedes": null,
       "related_source_ids": [],
       "lifecycle": "reference",
       "expires_on": null,
       "expiry_basis": null,
       "covers_period": null,
-      "notes": "(auto, Option A executor) EDBCM229/2026. route=digital_education, Tier 2. watcher→prepare→approve→execute. Channel B vault_extract."
+      "notes": "(auto, Option A executor) EDBCM229/2026. route=digital_education, Tier 2. watcher→prepare→approve→execute. Channel B vault_extract.",
+      "freshness_metadata": {
+        "last_modified": "Fri, 18 Dec 2026 07:49:55 GMT",
+        "content_length": "289378",
+        "etag": "\"ac658f5fc48edd1:0\"",
+        "content_hash": "29a15d005c2cf80da43b83da680853a1209507cc516ebfa28cf48b169b7e9059",
+        "hash_checked_at": "2026-12-28"
+      }
     }
   ]
 }
